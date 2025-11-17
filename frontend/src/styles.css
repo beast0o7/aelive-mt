@@ -1,0 +1,246 @@
+:root {
+  --bg: #0f172a;
+  --card-bg: #ffffff;
+  --muted: #94a3b8;
+  --accent: #111827;
+  --white: #ffffff;
+  --glass: rgba(255,255,255,0.06);
+}
+
+/* Make body neutral for operator - but allow embed transparency */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, #f7fafc 0%, #eef2ff 100%);
+  color: #0b1220;
+  box-sizing: border-box;
+}
+
+/* ---------- App (Operator Dashboard) ---------- */
+.app-root {
+  padding: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.app-root h1 {
+  font-size: 20px;
+  margin: 6px 0 14px 0;
+  font-weight: 700;
+  color: #071033;
+}
+
+.layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* Operator panel */
+.operator {
+  width: 420px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 8px 22px rgba(11,17,34,0.06);
+}
+
+.operator .form-row {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.operator label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.operator input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  font-size: 14px;
+  outline: none;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.controls button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Primary trigger */
+.controls button:first-child {
+  background: #111827;
+  color: white;
+}
+
+/* Secondary */
+.controls button:nth-child(2) {
+  background: #e6eefb;
+  color: #0b1220;
+}
+
+/* Preview box */
+.preview {
+  padding: 12px;
+}
+
+.preview iframe {
+  border: 0;
+  width: 560px;
+  height: 140px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(11,17,34,0.08);
+}
+
+/* ---------- Embed page styles ---------- */
+/* The embed page is inside the iframe; we want its root to be transparent. */
+/* Make content noop-interactive so broadcast overlay isn't clickable */
+.embed-body {
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  pointer-events: none; /* prevents accidental clicks in OBS preview */
+}
+
+/* Lottie caption root specifics - sizes are tuned for 560x140 */
+.lottie-caption-root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* fade/slide */
+.lottie-caption-root[aria-hidden="true"] {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.995);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.lottie-caption-root[aria-hidden="false"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+/* overlay boxes */
+.lc-overlay {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  height: 100%;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+/* OUT / IN blocks */
+.lc-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 150px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--white);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+  backdrop-filter: blur(6px);
+}
+
+.lc-out {
+  background: rgba(0,0,0,0.55);
+  text-align: left;
+}
+.lc-in {
+  background: rgba(255,255,255,0.04);
+  text-align: right;
+}
+
+/* label / name / number */
+.lc-block .label {
+  font-size: 10px;
+  opacity: 0.9;
+  letter-spacing: 0.6px;
+}
+.lc-block .player-name {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lc-block .player-num {
+  font-size: 14px;
+  margin-top: 6px;
+  opacity: 0.95;
+}
+
+/* small status (useful for local testing only) */
+.embed-status {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(0,0,0,0.55);
+  color: white;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Ensure embed page is visually transparent in OBS (if using browser source) */
+html.embed, body.embed {
+  background: transparent !important;
+}
+
+
+/* Ensure embed page and root keep size and transparency */
+html.embed, body.embed, html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+/* Make sure iframe preview in operator UI is visible (debug border). Remove border for production */
+.preview iframe {
+  border: 2px solid rgba(0,0,0,0.06); /* makes preview visible during dev */
+  border-radius: 6px;
+  width: 560px;
+  height: 140px;
+  background: transparent;
+}
+
+/* Lottie container should occupy available space */
+.lottie-caption-root {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 560px;
+  min-height: 140px;
+  max-width: 100%;
+  max-height: 100%;
+  position: relative;
+}
